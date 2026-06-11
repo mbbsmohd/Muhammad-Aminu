@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Muhammad Aminu | Modern Tech CV & Portfolio</title>
+  <!-- Google Fonts + Font Awesome Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #f3f6fc 0%, #eef2f8 100%);
+      color: #1a2c3e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      transition: all 0.2s ease;
+    }
+
+    /* ----- LOADING OVERLAY with animated progress bar ----- */
+    .loader-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 30%, #0b1c2c, #07121e);
+      z-index: 9999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      gap: 2rem;
+      transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      backdrop-filter: blur(2px);
+    }
+
+    .loader-content {
+      text-align: center;
+      color: white;
+    }
+
+    .loader-logo {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFD166, #06D6A0, #118AB2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .progress-container {
+      width: 280px;
+      height: 6px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0 auto;
+      box-shadow: 0 0 8px rgba(0,255,200,0.3);
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #06D6A0, #FFD166, #EF476F);
+      border-radius: 10px;
+      transition: width 0.2s linear;
+      box-shadow: 0 0 12px #06d6a0;
+    }
+
+    .loader-text {
+      margin-top: 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+
+    /* main content - initially hidden */
+    .main-content {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    /* container & responsive grid */
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    /* card decorations & modern UI */
+    .card {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(2px);
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 0 0 1px rgba(255,255,255,0.5);
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+      padding: 1.8rem;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 30px 45px -18px rgba(0,0,0,0.2);
+      background: rgba(255,255,255,0.96);
+    }
+
+    /* gradient accents */
+    .gradient-text {
+      background: linear-gradient(120deg, #0f2b3d, #1b4f72, #06b6d4);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+
+    .badge {
+      background: linear-gradient(125deg, #eef2ff, #e0e7ff);
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #1e3a5f;
+    }
+
+    /* header section */
+    .hero-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .avatar-icon {
+      background: linear-gradient(145deg, #264653, #2a9d8f);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.8rem;
+      color: white;
+      box-shadow: 0 20px 25px -12px rgba(0,0,0,0.2);
+      transition: all 0.3s;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .contact-chip {
+      background: white;
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .contact-chip i {
+      color: #2a9d8f;
+    }
+
+    /* skills grid */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .skill-tag {
+      background: linear-gradient(135deg, #f1f5f9, #ffffff);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #0f3b4c;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+      border: 1px solid rgba(0,160,140,0.2);
+      transition: 0.2s;
+    }
+
+    .skill-tag i {
+      margin-right: 6px;
+      color: #2a9d8f;
+    }
+
+    /* experience timeline style */
+    .exp-item, .edu-item {
+      border-left: 4px solid #2a9d8f;
+      padding-left: 1.2rem;
+      margin-bottom: 1.8rem;
+      transition: 0.2s;
+    }
+
+    .exp-item h3, .edu-item h3 {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .date-badge {
+      font-size: 0.75rem;
+      background: #e9f5f2;
+      display: inline-block;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      margin: 0.5rem 0;
+    }
+
+    /* 2 columns layout */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    /* responsive */
+    @media (max-width: 880px) {
+      .two-columns {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      .hero-section {
+        flex-direction: column;
+        text-align: center;
+      }
+      .container {
+        padding: 1.5rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .contact-chip {
+        font-size: 0.75rem;
+        padding: 0.4rem 0.9rem;
+      }
+      .avatar-icon {
+        width: 85px;
+        height: 85px;
+        font-size: 2.8rem;
+      }
+      .card {
+        padding: 1.3rem;
+      }
+    }
+
+    /* decorations */
+    .floating-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+      overflow: hidden;
+    }
+
+    .circle-glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(42,157,143,0.1) 0%, rgba(6,214,160,0.03) 70%);
+      border-radius: 50%;
+      top: -100px;
+      right: -80px;
+    }
+
+    .circle-glow2 {
+      bottom: 0;
+      left: -120px;
+      top: auto;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(239,71,111,0.08), transparent);
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #cbd5e1, #2a9d8f, #cbd5e1);
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: #4b6a7c;
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(105deg, #1e2f3e, #0f3b4c);
+      color: white;
+      border: none;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.5rem;
+      box-shadow: 0 8px 14px rgba(0,0,0,0.1);
+    }
+
+    .btn-download:hover {
+      background: linear-gradient(105deg, #2a9d8f, #1e6b5e);
+      transform: scale(0.98);
+      gap: 12px;
+    }
+
+    i {
+      margin-right: 4px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="loader-content">
+    <div class="loader-logo"><i class="fas fa-code"></i> M.A TECH</div>
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBarFill"></div>
+    </div>
+    <div class="loader-text"><i class="fas fa-spinner fa-pulse"></i> Loading professional portfolio...</div>
+  </div>
+</div>
+
+<div class="main-content" id="mainContent" style="opacity:0">
+  <!-- floating bg decorations -->
+  <div class="floating-bg">
+    <div class="circle-glow"></div>
+    <div class="circle-glow circle-glow2"></div>
+  </div>
+
+  <div class="container">
+    <!-- Hero Header -->
+    <div class="card" style="padding: 1.8rem 2rem;">
+      <div class="hero-section">
+        <div style="display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap;">
+          <div class="avatar-icon">
+            <i class="fas fa-user-astronaut"></i>
+          </div>
+          <div>
+            <h1 style="font-size: 2.3rem; font-weight: 800;">Muhammad <span class="gradient-text">Aminu</span></h1>
+            <p style="font-size: 1.1rem; color: #2c5a6e;"><i class="fas fa-laptop-code"></i> Software Developer | ICT Professional | Project Manager</p>
+            <div class="contact-info">
+              <span class="contact-chip"><i class="fas fa-map-marker-alt"></i> Sabon Fegi, Damaturu, Yobe, NG</span>
+              <span class="contact-chip"><i class="fas fa-phone-alt"></i> +234 816 669 8397</span>
+              <span class="contact-chip"><i class="fas fa-envelope"></i> aminuddeen28@gmail.com</span>
+              <span class="contact-chip"><i class="fas fa-calendar-alt"></i> DOB: 6/8/1997 | Yobe</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="badge"><i class="fas fa-trophy"></i> Second Class Upper (Comp. Sci)</div>
+          <button class="btn-download" id="downloadCVBtn"><i class="fas fa-download"></i> Download CV (PDF)</button>
+        </div>
+      </div>
+      <hr>
+      <p style="font-size: 1rem; line-height: 1.5; margin-top: 0.5rem;"><i class="fas fa-quote-left" style="color:#2a9d8f; opacity:0.6;"></i> Results-driven Computer Science graduate with strong expertise in software development, project management, and ICT operations. Passionate about delivering practical digital solutions and leading technology-driven transformations.</p>
+    </div>
+
+    <!-- Two columns main content -->
+    <div class="two-columns" style="margin-top: 2rem;">
+      <!-- LEFT COLUMN: Experience & Additional Training -->
+      <div>
+        <div class="card">
+          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;"><i class="fas fa-briefcase" style="color:#2a9d8f;"></i> Professional Experience</h2>
+          <div class="exp-item">
+            <h3><i class="fas fa-microchip"></i> Chief Technology Officer (CTO)</h3>
+            <div class="date-badge"><i class="far fa-calendar-alt"></i> 2022 – Present</div>
+            <p><strong>Alishell Tech Company</strong> – Oversee technology strategy, ICT operations, and technical decision-making. Support software & digital project delivery across business activities, improving systems and workflow adoption.</p>
+          </div>
+          <div class="exp-item">
+            <h3><i class="fas fa-chalkboard-user"></i> Manager / ICT Director</h3>
+            <div class="date-badge"><i class="far fa-calendar-alt"></i> 2025 – Present</div>
+            <p><strong>House of Phyna</strong> – Manage daily operations and ICT leadership, enhance digital communication, technology coordination, and internal efficiency. Built tech-driven work environment.</p>
+          </div>
+          <div class="exp-item">
+            <h3><i class="fas fa-tasks"></i> Project Manager (Various Projects)</h3>
+            <div class="date-badge"><i class="far fa-calendar-alt"></i> Ongoing</div>
+            <p>Managed multiple initiatives from planning to execution, collaborated with stakeholders to align goals, deliverables & timelines, applied agile technical frameworks for successful outcomes.</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.8rem;">
+          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;"><i class="fas fa-graduation-cap"></i> Education & Certifications</h2>
+          <div class="edu-item">
+            <h3>Yobe State University, Damaturu</h3>
+            <p>B.Sc. Computer Science | 2019 – 2024 | <span class="badge" style="background:#d9f0ec;">Second Class Upper</span></p>
+          </div>
+          <div class="edu-item">
+            <h3>Federal College of Education, Kano</h3>
+            <p>NCE, Biology/Chemistry | 2015 – 2018 | Second Class Upper Credit</p>
+          </div>
+          <div class="edu-item">
+            <h3>Centre for IT & Development (CITAD)</h3>
+            <p>IT Certificate | 2015 – 2016 | First Class</p>
+          </div>
+          <div class="edu-item">
+            <h3>Mairi Islamic Secondary School</h3>
+            <p>SSCE Certificate | 2009 – 2015</p>
+          </div>
+          <div class="edu-item">
+            <h3>New Foundation Primary School</h3>
+            <p>Primary Certificate | 2004 – 2008</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Core Competencies, Technical Skills, Additional Training & references -->
+      <div>
+        <div class="card">
+          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;"><i class="fas fa-cogs"></i> Core Competencies</h2>
+          <div class="skills-grid">
+            <span class="skill-tag"><i class="fas fa-code"></i> Software Dev</span>
+            <span class="skill-tag"><i class="fas fa-project-diagram"></i> Project Management</span>
+            <span class="skill-tag"><i class="fas fa-server"></i> ICT Operations</span>
+            <span class="skill-tag"><i class="fas fa-chalkboard"></i> Digital Solutions</span>
+            <span class="skill-tag"><i class="fas fa-users"></i> Team Leadership</span>
+            <span class="skill-tag"><i class="fas fa-brain"></i> Analytical Thinking</span>
+            <span class="skill-tag"><i class="fas fa-chalkboard-user"></i> Online Learning & Self-Development</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.8rem;">
+          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;"><i class="fas fa-laptop"></i> Technical Skills</h2>
+          <div class="skills-grid">
+            <span class="skill-tag"><i class="fab fa-python"></i> Python / JS</span>
+            <span class="skill-tag"><i class="fas fa-database"></i> Database Management</span>
+            <span class="skill-tag"><i class="fas fa-tools"></i> ICT Support & Ops</span>
+            <span class="skill-tag"><i class="fas fa-file-alt"></i> Project Documentation</span>
+            <span class="skill-tag"><i class="fab fa-figma"></i> Digital Tools & Platforms</span>
+            <span class="skill-tag"><i class="fas fa-chart-line"></i> Remote Collaboration</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1.8rem;">
+          <h2 style="font-size: 1.7rem; margin-bottom: 1rem;"><i class="fas fa-certificate"></i> Additional Training</h2>
+          <ul style="list-style: none; padding-left: 0;">
+            <li style="margin-bottom: 0.8rem;"><i class="fab fa-coursera" style="color:#2a73ff;"></i> <strong>Coursera</strong> – Completed multiple online courses (Leadership, Data & Tech)</li>
+            <li style="margin-bottom: 0.8rem;"><i class="fab fa-udemy" style="color:#ec5252;"></i> <strong>Udemy</strong> – Full-Stack Dev, Software Engineering tracks</li>
+            <li><i class="fas fa-laptop-code"></i> Self-paced certifications in Agile Methodologies & Cloud Essentials</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top: 1.8rem; background: linear-gradient(125deg, #fef9e6, #ffffff);">
+          <h2 style="font-size: 1.5rem;"><i class="fas fa-address-card"></i> References</h2>
+          <p style="margin-top: 0.8rem;"><i class="fas fa-envelope-open-text"></i> Professional and academic references available upon request. Proven track record of delivering value in technology and project leadership. Reach out via email or phone for vetted contacts.</p>
+          <div class="badge" style="margin-top: 1rem;"><i class="fas fa-star"></i> "Tech-driven leadership & innovation"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- additional decorative row for more color: expertise highlights -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2.5rem 0 1rem;">
+      <div class="badge" style="background: #fce4d6;"><i class="fas fa-chart-simple"></i> IT Strategy</div>
+      <div class="badge" style="background: #d9f0ec;"><i class="fas fa-people-arrows"></i> Cross-functional Leadership</div>
+      <div class="badge" style="background: #ffe6f0;"><i class="fas fa-cloud-arrow-up"></i> Digital Transformation</div>
+      <div class="badge" style="background: #e0f2fe;"><i class="fas fa-mobile-alt"></i> Modern Web Solutions</div>
+    </div>
+
+    <div class="footer-note">
+      <i class="fas fa-globe"></i> Muhammad Aminu — Tech Innovator | Let’s build the future, one line of code at a time.
+    </div>
+  </div>
+</div>
+
+<script>
+  // Simulated loading progress bar with animation and page reveal
+  const loader = document.getElementById('loaderOverlay');
+  const mainContent = document.getElementById('mainContent');
+  const progressFill = document.getElementById('progressBarFill');
+  
+  let progress = 0;
+  const interval = setInterval(() => {
+    if (progress < 100) {
+      progress += Math.floor(Math.random() * 8) + 2; // 2-10% increments
+      if (progress > 100) progress = 100;
+      progressFill.style.width = progress + '%';
+    } 
+    if (progress === 100) {
+      clearInterval(interval);
+      // smooth fade out loader and show content
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => {
+          loader.style.display = 'none';
+          mainContent.style.opacity = '1';
+          mainContent.style.transition = 'opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1)';
+          // small additional decoration to body scroll
+          document.body.style.overflow = 'auto';
+        }, 400);
+      }, 300);
+    }
+  }, 90);
+
+  // ensure final if random finish earlier
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      if (progress < 100) {
+        progress = 100;
+        progressFill.style.width = '100%';
+        clearInterval(interval);
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          setTimeout(() => { loader.style.display = 'none'; mainContent.style.opacity = '1'; }, 400);
+        }, 400);
+      }
+    }, 1500);
+  });
+
+  // Download CV simulation / generate text-based docx style? Because original is docx, but we generate download as .pdf "popodia" style but we offer download of HTML content as a nicely formatted cv doc.
+  // Actually we can generate a downloadable HTML/PDF like version with CV content (since we have all data). Let's implement a robust download: create a new window or generate a text/HTML file.
+  const downloadBtn = document.getElementById('downloadCVBtn');
+  downloadBtn.addEventListener('click', (e) => {
+    // Create a clean HTML version of the CV for download with modern styling
+    const cvHtmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head><meta charset="UTF-8"><title>Muhammad_Aminu_CV</title>
+    <style>
+      body { font-family: 'Segoe UI', Inter, sans-serif; max-width: 1000px; margin: 2rem auto; padding: 2rem; background: white; color: #1f2d3d; line-height: 1.5; }
+      h1 { color: #1e5f6e; border-left: 6px solid #2a9d8f; padding-left: 1rem; }
+      .section { margin: 1.8rem 0; }
+      .grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .badge-cv { background: #eef2fa; border-radius: 20px; padding: 0.2rem 1rem; display: inline-block; margin: 0.2rem; }
+      hr { margin: 1rem 0; }
+    </style>
+    </head>
+    <body>
+    <h1>Muhammad Aminu</h1>
+    <p><strong>Software Developer | ICT Professional | Project Manager</strong><br>Sabon Fegi, Damaturu, Yobe, Nigeria | +2348166698397 | aminuddeen28@gmail.com</p>
+    <hr>
+    <h2>Professional Summary</h2>
+    <p>Results-driven Computer Science graduate with strong experience in software development, programming, project management, and technology operations. Demonstrated ability to lead initiatives and deliver practical digital solutions.</p>
+    <h2>Core Competencies</h2>
+    <div class="grid"><span class="badge-cv">Software Dev</span><span class="badge-cv">Project Management</span><span class="badge-cv">ICT Operations</span><span class="badge-cv">Team Leadership</span><span class="badge-cv">Analytical Thinking</span></div>
+    <h2>Professional Experience</h2>
+    <p><strong>CTO @ Alishell Tech Company</strong> (2022–Date): Oversee tech strategy, digital delivery, system improvements.</p>
+    <p><strong>Manager/ICT Director @ House of Phyna</strong> (2025–Date): Manage daily ops & ICT leadership.</p>
+    <p><strong>Project Manager (Various Projects)</strong>: Aligned stakeholder goals, successful project delivery.</p>
+    <h2>Education</h2>
+    <p>B.Sc. Computer Science – Yobe State University (Second Class Upper)<br>NCE Biology/Chemistry – Federal College of Education, Kano<br>IT Certificate – CITAD (First Class)</p>
+    <h2>Technical Skills</h2>
+    <div class="grid"><span class="badge-cv">Programming</span><span class="badge-cv">ICT Support</span><span class="badge-cv">Digital Tools</span><span class="badge-cv">Project Coordination</span></div>
+    <p><em>References available on request.</em></p>
+    <p style="margin-top:2rem;">Generated from online portfolio | Updated 2026</p>
+    </body>
+    </html>
+    `;
+    const blob = new Blob([cvHtmlContent], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'Muhammad_Aminu_CV.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    // optional toast-like effect (no external lib)
+    const toast = document.createElement('div');
+    toast.innerText = '📄 CV download started (HTML format)';
+    toast.style.position = 'fixed';
+    toast.style.bottom = '20px';
+    toast.style.left = '50%';
+    toast.style.transform = 'translateX(-50%)';
+    toast.style.backgroundColor = '#1e2f3e';
+    toast.style.color = '#fff';
+    toast.style.padding = '10px 20px';
+    toast.style.borderRadius = '40px';
+    toast.style.fontWeight = '600';
+    toast.style.zIndex = '10000';
+    toast.style.backdropFilter = 'blur(8px)';
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 2500);
+  });
+</script>
+</body>
+</html>
